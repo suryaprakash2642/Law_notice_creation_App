@@ -1,0 +1,23 @@
+{
+  "session_id": "8107ea60-83e7-4a2b-97a2-72d345152b95",
+  "template_type": "rent_notice",
+  "created_at": "2025-08-28T10:58:18.501261",
+  "fields_data": {
+    "landlord_full_name": "surya",
+    "landlord_address_contact": "bhimavaram",
+    "tenant_full_name": "prakash",
+    "tenant_address": "narasapur",
+    "lease_start_date": "28-08-2024",
+    "lease_reference_number": "56874",
+    "rent_due_amount": "200000",
+    "rent_due_date": "25-08-2025",
+    "rent_due_period": "6 months",
+    "grace_period": "1 month",
+    "legal_warning": "i will proceed legally with court",
+    "notice_date": "28-08-2025",
+    "landlord_signature": "surya"
+  },
+  "current_step": 12,
+  "completed": true,
+  "updated_at": "2025-08-28T11:02:28.445732"
+}

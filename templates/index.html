@@ -1,0 +1,142 @@
+#Home_page
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary mb-3">
+                <i class="fas fa-gavel me-3"></i>
+                Legal Notice Generator
+            </h1>
+            <p class="lead text-muted">Create professional legal notices with AI-powered assistance</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+        </div>
+        {% endif %}
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Select Notice Type
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    {% for template_key, template_info in templates.items() %}
+                    <div class="col-md-6">
+                        <div class="template-card h-100" data-template="{{ template_key }}">
+                            <div class="card h-100 border-0 shadow-sm template-option">
+                                <div class="card-body d-flex flex-column">
+                                    <div class="template-icon mb-3">
+                                        {% if template_key == 'rent_notice' %}
+                                            <i class="fas fa-home fa-3x text-warning"></i>
+                                        {% elif template_key == 'employment_termination' %}
+                                            <i class="fas fa-user-times fa-3x text-danger"></i>
+                                        {% elif template_key == 'legal_demand' %}
+                                            <i class="fas fa-exclamation-circle fa-3x text-info"></i>
+                                        {% endif %}
+                                    </div>
+                                    <h5 class="card-title">{{ template_info.name }}</h5>
+                                    <p class="card-text flex-grow-1">{{ template_info.description }}</p>
+                                    <button class="btn btn-primary mt-auto select-template" 
+                                            data-template="{{ template_key }}">
+                                        <i class="fas fa-arrow-right me-2"></i>
+                                        Start Creating
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                        <h5>AI-Powered</h5>
+                        <p class="text-muted">Intelligent form filling with natural language processing</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fas fa-download fa-3x text-success mb-3"></i>
+                        <h5>PDF Export</h5>
+                        <p class="text-muted">Download professional PDF documents ready for use</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fas fa-shield-alt fa-3x text-info mb-3"></i>
+                        <h5>Legally Sound</h5>
+                        <p class="text-muted">Templates crafted by legal professionals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Initializing Session...</h5>
+                <p class="text-muted">Setting up your legal notice creation environment</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selectButtons = document.querySelectorAll('.select-template');
+    const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+    
+    selectButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const templateType = this.getAttribute('data-template');
+            startSession(templateType);
+        });
+    });
+    
+    function startSession(templateType) {
+        loadingModal.show();
+        
+        fetch('/start_session', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ template_type: templateType })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                throw new Error(data.error);
+            }
+            window.location.href = '/chat_interface';
+        })
+        .catch(error => {
+            loadingModal.hide();
+            alert('Error starting session: ' + error.message);
+        });
+    }
+});
+</script>
+{% endblock %}

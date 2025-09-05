@@ -1,0 +1,7 @@
+# Python dependencies for your project
+Flask==3.0.0
+openai==1.12.0
+reportlab==4.0.4
+python-dotenv==1.0.0
+uuid==1.30
+openai==0.28.1

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="chat-container">
+    <h2>Legal Assistant Chat</h2>
+    <small>Creating: {{ session_data.template_type.replace('_', ' ').title() }}</small>
+    <div id="chat-messages">
+        <!-- Optionally loop through chat history here -->
+    </div>
+    {% if not session_data.completed %}
+        <form method="post" action="/update_field">
+            {% for field in fields %}
+                <div class="mb-3">
+                    <label for="field_{{ loop.index }}" class="form-label">{{ field|replace('_', ' ')|title }}:</label>
+                    <input type="text" class="form-control" id="field_{{ loop.index }}" name="{{ field }}" value="{{ session_data.fields_data.get(field, '') }}" required>
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Submit All</button>
+        </form>
+    {% else %}
+        <p>All details collected! You can now preview or download your notice.</p>
+        <a href="/preview" class="btn btn-info mt-2">Preview Notice</a>
+        <a href="/generate_pdf" class="btn btn-success mt-2">Download PDF</a>
+    {% endif %}
+</div>
+{% endblock %}

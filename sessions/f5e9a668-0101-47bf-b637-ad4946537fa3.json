@@ -1,0 +1,23 @@
+{
+  "session_id": "f5e9a668-0101-47bf-b637-ad4946537fa3",
+  "template_type": "employment_termination",
+  "created_at": "2025-08-28T14:22:48.007864",
+  "fields_data": {
+    "employer_company_name": "devzen",
+    "employer_address_contact": "NSP",
+    "employee_full_name": "surya prakash",
+    "employee_job_title": "Data Scientist",
+    "employment_start_date": "01-01-2024",
+    "termination_effective_date": "28-08-2025",
+    "termination_reason": "lack of work and absence ",
+    "notice_period": "one month",
+    "severance_details": "NA",
+    "return_property_instructions": "NA",
+    "contact_person": "8297124812",
+    "notice_date": "28-08-2025",
+    "authorized_signatory": "pavan"
+  },
+  "current_step": 13,
+  "completed": true,
+  "updated_at": "2025-08-28T14:26:43.367960"
+}
